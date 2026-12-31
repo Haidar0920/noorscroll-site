@@ -1,29 +1,1803 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-type="software">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NoorScroll — Daily Quran, Prayer Times & Ramadan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="theme-color" content="#14161A" />
+  <title>NoorScroll — Daily Quran, Offline Prayer Times &amp; Ramadan 2027</title>
+  <meta name="description" content="Replace mindless scrolling with calm daily moments in the Quran. Verified Ayah and Sahih Hadith feed, all 114 Surahs with Mishary Alafasy audio, exact offline prayer times, Qibla, and zero ads." />
+  <meta property="og:title" content="NoorScroll — Replace the Scroll With the Quran" />
+  <meta property="og:description" content="Calm vertical Quran &amp; Sahih Hadith feed, all 114 Surahs with audio, offline astronomical prayer times, and Ramadan 2027 Khatm. Zero ads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://haidar0920.github.io/noorscroll-site/" />
+  <meta property="og:image" content="https://haidar0920.github.io/noorscroll-site/assets/hero-fajr.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #14161A; color: #FAF7F2; margin: 0; padding: 64px 24px; text-align: center; }
-    main { max-width: 560px; margin: 0 auto; }
-    h1 { font-family: Georgia, serif; font-size: 42px; font-weight: 500; margin: 0 0 14px; }
-    p { color: rgba(250,247,242,0.78); font-size: 16px; line-height: 1.6; margin: 0 0 28px; }
-    .pill { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(226,195,142,0.45); color: #E2C38E; font-size: 13px; margin-bottom: 24px; }
-    .links { margin-top: 40px; font-size: 13px; color: rgba(250,247,242,0.55); }
-    a { color: #E2C38E; text-decoration: none; margin: 0 10px; }
+    :root {
+      --bg-linen: #FAF7F2;
+      --bg-sand: #F2EEE6;
+      --bg-dark: #14161A;
+      --bg-dark-raised: #1C1F25;
+      --ink: #171614;
+      --ink-muted: #5C564D;
+      --ink-light: #FAF7F2;
+      --ink-light-muted: rgba(250, 247, 242, 0.72);
+      --bronze: #8A6A3B;
+      --bronze-light: #E2C38E;
+      --line: rgba(23, 22, 20, 0.11);
+      --line-dark: rgba(250, 247, 242, 0.14);
+      --max-w: 1160px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-ar: "Amiri", "Traditional Arabic", serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg-linen);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    html[lang="ar"] body {
+      font-family: var(--font-sans);
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] .calc-number {
+      font-family: var(--font-ar);
+      letter-spacing: 0;
+      line-height: 1.28;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--max-w) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 20;
+      padding-block: 22px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink-light);
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(226, 195, 142, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--ink-light-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.2s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      height: 1px;
+      background: var(--bronze-light);
+      transform: scaleX(0);
+      transform-origin: start;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-light);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: rgba(20, 22, 26, 0.56);
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-light-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: rgba(226, 195, 142, 0.2);
+      color: var(--bronze-light);
+    }
+
+    .lang-btn.cis-only {
+      display: none;
+    }
+
+    html[data-region="cis"] .lang-btn.cis-only {
+      display: inline-flex;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 195, 142, 0.45);
+      color: var(--ink-light);
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(226, 195, 142, 0.14);
+      border-color: var(--bronze-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(0);
+    }
+
+    /* Hero Section — Full Screen */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-block: 86px 40px;
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(108deg, rgba(16, 18, 22, 0.9) 0%, rgba(16, 18, 22, 0.72) 52%, rgba(16, 18, 22, 0.84) 100%),
+        url("./assets/hero-fajr.jpg");
+      background-size: cover;
+      background-position: center 35%;
+      transform: scale(1.02);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    [data-enter] {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: enterUp 0.75s var(--ease) forwards;
+    }
+
+    [data-enter="2"] {
+      animation-delay: 0.12s;
+    }
+
+    [data-enter="3"] {
+      animation-delay: 0.22s;
+    }
+
+    @keyframes enterUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bronze-light);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bronze-light);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 5.4vw, 72px);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+      max-width: 14ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+      max-width: 48ch;
+    }
+
+    /* Waitlist Form */
+    .waitlist-card {
+      max-width: 490px;
+    }
+
+    .platform-row {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .plat-chip {
+      border: 1px solid var(--line-dark);
+      background: rgba(250, 247, 242, 0.04);
+      color: var(--ink-light-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .plat-chip[aria-pressed="true"] {
+      border-color: var(--bronze-light);
+      background: rgba(226, 195, 142, 0.16);
+      color: var(--ink-light);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .form-input {
+      flex: 1;
+      min-width: 0;
+      height: 50px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 247, 242, 0.22);
+      background: rgba(20, 22, 26, 0.72);
+      color: var(--ink-light);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .form-input::placeholder {
+      color: rgba(250, 247, 242, 0.46);
+    }
+
+    .form-input:focus {
+      border-color: var(--bronze-light);
+      background: rgba(20, 22, 26, 0.9);
+    }
+
+    .btn-primary {
+      height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--bronze-light);
+      color: #14161A;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.2s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: #EBD2A3;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .form-meta {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: rgba(250, 247, 242, 0.58);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(226, 195, 142, 0.42);
+      background: rgba(226, 195, 142, 0.12);
+      color: var(--ink-light);
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .status-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bronze-light);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Hero Phone Visual + Live Audio Control */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(296px, 100%);
+      aspect-ratio: 9 / 19.5;
+      border-radius: 40px;
+      padding: 8px;
+      background: #0D0E11;
+      border: 1px solid rgba(250, 247, 242, 0.18);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 32px;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .phone-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .audio-bar {
+      width: min(296px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-dark);
+      background: rgba(20, 22, 26, 0.82);
+      backdrop-filter: blur(10px);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-light);
+      padding: 0;
+      cursor: pointer;
+      text-align: start;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .audio-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(226, 195, 142, 0.16);
+      border: 1px solid rgba(226, 195, 142, 0.42);
+      color: var(--bronze-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .audio-btn:hover .audio-icon {
+      background: rgba(226, 195, 142, 0.26);
+      transform: scale(1.04);
+    }
+
+    .audio-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .audio-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-sub {
+      font-size: 12px;
+      color: var(--ink-light-muted);
+    }
+
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .audio-bars span {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(226, 195, 142, 0.45);
+      transition: height 0.2s ease;
+    }
+
+    .audio-bar.playing .audio-bars span {
+      background: var(--bronze-light);
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    .audio-bar.playing .audio-bars span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .audio-bar.playing .audio-bars span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Section Base */
+    .section {
+      padding-block: clamp(80px, 10vw, 136px);
+    }
+
+    .section-linen {
+      background: var(--bg-linen);
+    }
+
+    .section-sand {
+      background: var(--bg-sand);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bronze);
+      margin: 0 0 14px;
+    }
+
+    .section-dark .section-label {
+      color: var(--bronze-light);
+    }
+
+    .section h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+      max-width: 18ch;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .section-dark .section-lead {
+      color: var(--ink-light-muted);
+    }
+
+    /* Scroll Calculator Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(36px, 6vw, 84px);
+      align-items: center;
+    }
+
+    .split-grid.reverse .split-media {
+      order: -1;
+    }
+
+    .calc-box {
+      margin-top: 32px;
+      padding: 26px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sand);
+      border: 1px solid var(--line);
+    }
+
+    .calc-prompt {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .calc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .calc-pill {
+      border: 1px solid var(--line);
+      background: var(--bg-linen);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .calc-pill:hover {
+      border-color: var(--bronze);
+      transform: translateY(-1px);
+    }
+
+    .calc-pill[aria-pressed="true"] {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--ink-light);
+    }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .calc-number {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 3.6vw, 48px);
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: lining-nums;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .calc-number.accent {
+      color: var(--bronze);
+    }
+
+    .calc-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Device Media Stage (Clean, zero caption underneath) */
+    .split-media {
+      display: flex;
+      justify-content: center;
+    }
+
+    .device-stage {
+      width: 100%;
+      max-width: 460px;
+      padding: clamp(24px, 3.5vw, 40px);
+      border-radius: var(--radius-lg);
+      background: #E9E3D8;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .section-sand .device-stage {
+      background: #E4DDD0;
+    }
+
+    .device-stage .phone-frame {
+      width: min(296px, 100%);
+      box-shadow: 0 24px 56px rgba(23, 22, 20, 0.22);
+    }
+
+    /* Feature Bullet List */
+    .fact-list {
+      list-style: none;
+      margin: 28px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .fact-mark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bronze);
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    /* Pricing Section */
+    .pricing-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      padding: clamp(28px, 3.2vw, 40px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--bg-linen);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .plan-card.featured {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      border-color: rgba(226, 195, 142, 0.38);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .plan-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .plan-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(226, 195, 142, 0.16);
+      color: var(--bronze-light);
+    }
+
+    .plan-price {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 4vw, 54px);
+      font-weight: 600;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums;
+      margin: 0 0 8px;
+    }
+
+    .plan-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+    }
+
+    .plan-card.featured .plan-sub {
+      color: var(--ink-light-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0 0 32px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .plan-card.featured .fact-mark {
+      background: var(--bronze-light);
+    }
+
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      transition: transform 0.18s var(--ease), background 0.2s var(--ease);
+    }
+
+    .plan-cta:hover {
+      background: var(--bg-sand);
+      transform: translateY(-1px);
+    }
+
+    .plan-card.featured .plan-cta {
+      background: var(--bronze-light);
+      border-color: var(--bronze-light);
+      color: #14161A;
+    }
+
+    .plan-card.featured .plan-cta:hover {
+      background: #EBD2A3;
+    }
+
+    .plan-foot {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Closing Band */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--ink-light-muted);
+      border-top: 1px solid var(--line-dark);
+      padding-block: 36px;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--bronze-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-block: 100px 56px;
+      }
+
+      .hero-grid,
+      .split-grid,
+      .pricing-grid,
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        align-items: center;
+      }
+
+      .split-grid.reverse .split-media {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .btn-ghost {
+        display: none;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .form-input {
+        flex: none;
+        width: 100%;
+        height: 50px;
+      }
+
+      .calc-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="pill">Ramadan 2027 · iOS & Android</div>
-    <h1>NoorScroll</h1>
-    <p>Replace mindless scrolling with calm daily moments in the Quran. Verified Ayah &amp; Sahih Hadith feed, all 114 Surahs with audio recitation, exact offline prayer times, Qibla, and zero ads.</p>
-    <div class="links">
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="./terms.html">Terms of Use</a> ·
-      <a href="mailto:support@noorscroll.app">Support</a>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon-192.png" alt="NoorScroll" width="32" height="32" />
+        <span>NoorScroll</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#ritual" data-i18n="nav_ritual">Daily ritual</a>
+        <a href="#features" data-i18n="nav_features">Inside the app</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">العربية</button>
+          <button type="button" class="lang-btn cis-only" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn cis-only" data-lang="kk" aria-pressed="false">KK</button>
+        </div>
+        <a class="btn-ghost" href="#waitlist" data-i18n="nav_cta">Join waitlist</a>
+      </div>
     </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" data-enter="1">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="ramadan-countdown" data-i18n="hero_eyebrow">Ramadan 2027 · iOS &amp; Android early access</span>
+          </div>
+
+          <h1 id="hero-title" data-enter="1" data-i18n="hero_h1">Replace the scroll with the Quran.</h1>
+
+          <p class="hero-lead" data-enter="2" data-i18n="hero_lead">
+            A calm vertical feed of verified Ayahs and Sahih Hadith, all 114 Surahs with Mishary Alafasy audio, exact offline prayer times, and zero ads.
+          </p>
+
+          <div class="waitlist-card" id="waitlist" data-enter="3">
+            <form class="waitlist-form" data-form="hero" novalidate>
+              <div class="platform-row" role="group" aria-label="Device platform">
+                <button type="button" class="plat-chip" data-platform="ios" aria-pressed="true">iOS · App Store</button>
+                <button type="button" class="plat-chip" data-platform="android" aria-pressed="false">Android · Google Play</button>
+              </div>
+              <div class="form-row">
+                <input
+                  type="text"
+                  name="contact"
+                  class="form-input"
+                  autocomplete="email"
+                  required
+                  data-i18n-placeholder="form_placeholder"
+                  placeholder="Email or @telegram for early access"
+                  aria-label="Email or Telegram handle"
+                />
+                <button type="submit" class="btn-primary" data-i18n="form_submit">Request early access</button>
+              </div>
+              <p class="form-meta">
+                <span data-i18n="hero_fact_1">Free core Quran &amp; prayer times</span>
+                <span data-i18n="hero_fact_2">Zero ads before Fajr</span>
+                <span data-i18n="hero_fact_3">No location tracking</span>
+              </p>
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-enter="2">
+          <div class="phone-frame">
+            <img src="./assets/shot-feed.jpg" alt="NoorScroll vertical Quran feed showing Surah Ar-Ra'd 13:28" width="440" height="954" />
+          </div>
+          <div class="audio-bar" id="hero-audio-bar">
+            <button type="button" class="audio-btn" id="audio-toggle" aria-pressed="false">
+              <span class="audio-icon" id="audio-icon" aria-hidden="true">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1.5 1.2L10.8 7 1.5 12.8V1.2z"/></svg>
+              </span>
+              <span class="audio-copy">
+                <span class="audio-title" data-i18n="audio_title">Listen · Ar-Ra'd 13:28</span>
+                <span class="audio-sub" data-i18n="audio_sub">Mishary Rashid Alafasy</span>
+              </span>
+            </button>
+            <div class="audio-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scroll-Time Calculator + 3-Minute Daily Ritual -->
+    <section class="section section-linen" id="ritual" aria-labelledby="ritual-title">
+      <div class="wrap split-grid">
+        <div>
+          <p class="section-label" data-i18n="ritual_label">Three-minute daily habit</p>
+          <h2 id="ritual-title" data-i18n="ritual_h2">Reclaim three minutes from the feed every morning.</h2>
+          <p class="section-lead" data-i18n="ritual_lead">
+            Most people open a short-video app before Fajr is even finished. NoorScroll opens with one guided ritual: an Ayah, a thirty-second reflection, and a short dua.
+          </p>
+
+          <div class="calc-box">
+            <p class="calc-prompt" data-i18n="calc_prompt">Daily time spent on short-video feeds</p>
+            <div class="calc-pills" role="group" aria-label="Daily scrolling hours">
+              <button type="button" class="calc-pill" data-hours="1" aria-pressed="false" data-i18n="calc_h1">1 hr / day</button>
+              <button type="button" class="calc-pill" data-hours="2" aria-pressed="true" data-i18n="calc_h2">2 hrs / day</button>
+              <button type="button" class="calc-pill" data-hours="3" aria-pressed="false" data-i18n="calc_h3">3 hrs / day</button>
+              <button type="button" class="calc-pill" data-hours="4" aria-pressed="false" data-i18n="calc_h4">4+ hrs / day</button>
+            </div>
+            <div class="calc-metrics">
+              <div>
+                <div class="calc-number" id="calc-days">46</div>
+                <div class="calc-desc" data-i18n="calc_days_desc">Waking days lost to feeds every year (16-hour days).</div>
+              </div>
+              <div>
+                <div class="calc-number accent" id="calc-ayahs">1,095</div>
+                <div class="calc-desc" data-i18n="calc_ayahs_desc">Ayahs read and heard in 3 minutes a day with NoorScroll.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-media">
+          <div class="device-stage">
+            <div class="phone-frame">
+              <img src="./assets/shot-ritual.jpg" alt="NoorScroll 3-Minute Daily Noor guided story ritual" width="440" height="954" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Product Walkthrough -->
+    <section class="section section-sand" id="features" aria-labelledby="feat-prayers-title">
+      <div class="wrap split-grid reverse">
+        <div>
+          <p class="section-label" data-i18n="prayers_label">Offline prayer hub</p>
+          <h2 id="feat-prayers-title" data-i18n="prayers_h2">Exact prayer times without a single ad banner.</h2>
+          <p class="section-lead" data-i18n="prayers_lead">
+            Calculated locally on your device using astronomical Adhan tables. No loud video ads before Fajr, no data brokers, and full Ramadan 2027 30-Juz tracking built in.
+          </p>
+          <ul class="fact-list">
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="prayers_f1">6 calculation methods (MWL, ISNA, Umm al-Qura, Egyptian, Karachi, Turkey) plus Shafi &amp; Hanafi Asr.</span></li>
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="prayers_f2">Five-prayer daily Salah checklist, brass Qibla compass, and 33-bead Dhikr counter.</span></li>
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="prayers_f3">Ramadan 2027 countdown and 30-Juz Khatm progress sheet with Suhoor and Iftar reminders.</span></li>
+          </ul>
+        </div>
+
+        <div class="split-media">
+          <div class="device-stage">
+            <div class="phone-frame">
+              <img src="./assets/shot-today.jpg" alt="NoorScroll Today prayer times, Salah checklist and Ramadan Khatm" width="440" height="954" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Citation-Locked Noor Guide -->
+    <section class="section section-linen" aria-labelledby="feat-guide-title">
+      <div class="wrap split-grid">
+        <div>
+          <p class="section-label" data-i18n="guide_label">Grounded reflection</p>
+          <h2 id="feat-guide-title" data-i18n="guide_h2">Ask about a verse, never get a made-up fatwa.</h2>
+          <p class="section-lead" data-i18n="guide_lead">
+            Noor Guide retrieves only verified Quranic passages and Sahih Bukhari &amp; Muslim narrations for emotional or thematic questions, and refuses legal fiqh rulings by design.
+          </p>
+          <ul class="fact-list">
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="guide_f1">Every answer carries an exact Surah:Ayah or Sahih Hadith reference you can open directly.</span></li>
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="guide_f2">Strict anti-fatwa guardrail redirects halal, haram, marriage, and inheritance questions to qualified scholars.</span></li>
+            <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="guide_f3">All 114 Surahs readable in full with Uthmani Arabic script and verse-by-verse audio.</span></li>
+          </ul>
+        </div>
+
+        <div class="split-media">
+          <div class="device-stage">
+            <div class="phone-frame">
+              <img src="./assets/shot-guide.jpg" alt="NoorScroll citation-locked Noor Guide screen" width="440" height="954" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pricing -->
+    <section class="section section-sand" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="pricing-head">
+          <div>
+            <p class="section-label" data-i18n="pricing_label">Transparent pricing</p>
+            <h2 id="pricing-title" data-i18n="pricing_h2">Free for daily worship. Plus for deep study.</h2>
+          </div>
+          <p class="section-lead" data-i18n="pricing_lead">
+            Core Quran reading, prayer times, Qibla, and zero ads stay free. Subscriptions fund studio audio, offline reciters, and independent development.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name" data-i18n="free_name">Free Forever</h3>
+              </div>
+              <p class="plan-price">$0</p>
+              <p class="plan-sub" data-i18n="free_sub">No account required. No ads.</p>
+              <ul class="plan-list">
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="free_f1">Daily Ayah &amp; Sahih Hadith vertical feed</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="free_f2">Offline astronomical prayer times &amp; Qibla</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="free_f3">3-Minute Daily Noor ritual &amp; 33-bead Dhikr</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="free_f4">3 Noor Guide reflections every day</span></li>
+              </ul>
+            </div>
+            <a class="plan-cta" href="#waitlist" data-i18n="free_cta">Join free waitlist</a>
+          </article>
+
+          <article class="plan-card featured">
+            <div>
+              <div class="plan-top">
+                <h3 class="plan-name" data-i18n="plus_name">NoorScroll Plus</h3>
+                <span class="plan-tag" data-i18n="plus_tag">7-day free trial</span>
+              </div>
+              <p class="plan-price">$39.99<span style="font-size:20px;font-weight:400;opacity:0.75;" data-i18n="plus_per">/yr</span></p>
+              <p class="plan-sub" data-i18n="plus_sub">$3.33/mo billed yearly · or $6.99/mo · $59.99 Lifetime + Sadaqah</p>
+              <ul class="plan-list">
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="plus_f1">Full 114-Surah library with continuous recitation &amp; offline audio</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="plus_f2">Unlimited citation-locked Noor Guide reflections</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="plus_f3">Ramadan 2027 30-Juz Khatm plan &amp; full mood filters</span></li>
+                <li><span class="fact-mark" aria-hidden="true"></span><span data-i18n="plus_f4">High-resolution 1080×1920 Ayah Story cards without watermark</span></li>
+              </ul>
+            </div>
+            <a class="plan-cta" href="#closing-waitlist" data-i18n="plus_cta">Reserve launch access</a>
+          </article>
+        </div>
+
+        <p class="plan-foot" data-i18n="pricing_foot">
+          Subscriptions are billed through the Apple App Store or Google Play and can be cancelled anytime in device settings.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Closing Waitlist Band -->
+    <section class="section section-dark" id="closing-waitlist" aria-labelledby="closing-title">
+      <div class="wrap closing-grid">
+        <div>
+          <p class="section-label" data-i18n="closing_label">Launching before Ramadan 2027</p>
+          <h2 id="closing-title" data-i18n="closing_h2">Get the iOS TestFlight and Android launch link first.</h2>
+          <p class="section-lead" data-i18n="closing_lead">
+            One email when the build goes live. Early waitlist members receive priority TestFlight access before public store launch.
+          </p>
+        </div>
+
+        <form class="waitlist-form" data-form="closing" novalidate>
+          <div class="platform-row" role="group" aria-label="Device platform">
+            <button type="button" class="plat-chip" data-platform="ios" aria-pressed="true">iOS · App Store</button>
+            <button type="button" class="plat-chip" data-platform="android" aria-pressed="false">Android · Google Play</button>
+          </div>
+          <div class="form-row">
+            <input
+              type="text"
+              name="contact"
+              class="form-input"
+              autocomplete="email"
+              required
+              data-i18n-placeholder="form_placeholder"
+              placeholder="Email or @telegram for early access"
+              aria-label="Email or Telegram handle"
+            />
+            <button type="submit" class="btn-primary" data-i18n="form_submit">Request early access</button>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2027 NoorScroll · Quranic recitation via Mishary Rashid Alafasy</div>
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="foot_privacy">Privacy Policy</a>
+        <a href="./terms.html" data-i18n="foot_terms">Terms of Use</a>
+        <a href="mailto:support@noorscroll.app">support@noorscroll.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const COPY = {
+        en: {
+          dir: "ltr",
+          nav_ritual: "Daily ritual",
+          nav_features: "Inside the app",
+          nav_pricing: "Pricing",
+          nav_cta: "Join waitlist",
+          hero_eyebrow: "{days} days to Ramadan 2027 · iOS & Android early access",
+          hero_h1: "Replace the scroll with the Quran.",
+          hero_lead: "A calm vertical feed of verified Ayahs and Sahih Hadith, all 114 Surahs with Mishary Alafasy audio, exact offline prayer times, and zero ads.",
+          form_placeholder: "Email or @telegram for early access",
+          form_submit: "Request early access",
+          hero_fact_1: "Free core Quran & prayer times",
+          hero_fact_2: "Zero ads before Fajr",
+          hero_fact_3: "No location tracking",
+          audio_title: "Listen · Ar-Ra'd 13:28",
+          audio_sub: "Mishary Rashid Alafasy",
+          audio_playing: "Playing · Ar-Ra'd 13:28",
+          ritual_label: "Three-minute daily habit",
+          ritual_h2: "Reclaim three minutes from the feed every morning.",
+          ritual_lead: "Most people open a short-video app before Fajr is even finished. NoorScroll opens with one guided ritual: an Ayah, a thirty-second reflection, and a short dua.",
+          calc_prompt: "Daily time spent on short-video feeds",
+          calc_h1: "1 hr / day",
+          calc_h2: "2 hrs / day",
+          calc_h3: "3 hrs / day",
+          calc_h4: "4+ hrs / day",
+          calc_days_desc: "Waking days lost to feeds every year (16-hour days).",
+          calc_ayahs_desc: "Ayahs read and heard in 3 minutes a day with NoorScroll.",
+          prayers_label: "Offline prayer hub",
+          prayers_h2: "Exact prayer times without a single ad banner.",
+          prayers_lead: "Calculated locally on your device using astronomical Adhan tables. No loud video ads before Fajr, no data brokers, and full Ramadan 2027 30-Juz tracking built in.",
+          prayers_f1: "6 calculation methods (MWL, ISNA, Umm al-Qura, Egyptian, Karachi, Turkey) plus Shafi & Hanafi Asr.",
+          prayers_f2: "Five-prayer daily Salah checklist, brass Qibla compass, and 33-bead Dhikr counter.",
+          prayers_f3: "Ramadan 2027 countdown and 30-Juz Khatm progress sheet with Suhoor and Iftar reminders.",
+          guide_label: "Grounded reflection",
+          guide_h2: "Ask about a verse, never get a made-up fatwa.",
+          guide_lead: "Noor Guide retrieves only verified Quranic passages and Sahih Bukhari & Muslim narrations for emotional or thematic questions, and refuses legal fiqh rulings by design.",
+          guide_f1: "Every answer carries an exact Surah:Ayah or Sahih Hadith reference you can open directly.",
+          guide_f2: "Strict anti-fatwa guardrail redirects halal, haram, marriage, and inheritance questions to qualified scholars.",
+          guide_f3: "All 114 Surahs readable in full with Uthmani Arabic script and verse-by-verse audio.",
+          pricing_label: "Transparent pricing",
+          pricing_h2: "Free for daily worship. Plus for deep study.",
+          pricing_lead: "Core Quran reading, prayer times, Qibla, and zero ads stay free. Subscriptions fund studio audio, offline reciters, and independent development.",
+          free_name: "Free Forever",
+          free_sub: "No account required. No ads.",
+          free_f1: "Daily Ayah & Sahih Hadith vertical feed",
+          free_f2: "Offline astronomical prayer times & Qibla",
+          free_f3: "3-Minute Daily Noor ritual & 33-bead Dhikr",
+          free_f4: "3 Noor Guide reflections every day",
+          free_cta: "Join free waitlist",
+          plus_name: "NoorScroll Plus",
+          plus_tag: "7-day free trial",
+          plus_per: "/yr",
+          plus_sub: "$3.33/mo billed yearly · or $6.99/mo · $59.99 Lifetime + Sadaqah",
+          plus_f1: "Full 114-Surah library with continuous recitation & offline audio",
+          plus_f2: "Unlimited citation-locked Noor Guide reflections",
+          plus_f3: "Ramadan 2027 30-Juz Khatm plan & full mood filters",
+          plus_f4: "High-resolution 1080×1920 Ayah Story cards without watermark",
+          plus_cta: "Reserve launch access",
+          pricing_foot: "Subscriptions are billed through the Apple App Store or Google Play and can be cancelled anytime in device settings.",
+          closing_label: "Launching before Ramadan 2027",
+          closing_h2: "Get the iOS TestFlight and Android launch link first.",
+          closing_lead: "One email when the build goes live. Early waitlist members receive priority TestFlight access before public store launch.",
+          foot_privacy: "Privacy Policy",
+          foot_terms: "Terms of Use",
+          status_invalid: "Enter a valid email address or @telegram handle.",
+          status_saved: "You are on the {platform} early access list ({contact}). We will send your launch invite before Ramadan 2027.",
+          status_share: "Share with a friend",
+          status_copied: "Link copied",
+          status_email: "Confirm by email"
+        },
+        ar: {
+          dir: "rtl",
+          nav_ritual: "الورد اليومي",
+          nav_features: "داخل التطبيق",
+          nav_pricing: "الأسعار",
+          nav_cta: "قائمة الانتظار",
+          hero_eyebrow: "متبقي {days} يوماً لرمضان 2027 · وصول مبكر لـ iOS و Android",
+          hero_h1: "استبدل التصفح المستمر بلحظة هادئة مع القرآن.",
+          hero_lead: "عرض رأسي هادئ للآيات والأحاديث الصحيحة، جميع السور الـ 114 بصوت مشاري العفاسي، مواقيت صلاة دقيقة دون إنترنت، وبلا إعلانات.",
+          form_placeholder: "البريد الإلكتروني أو حساب @telegram",
+          form_submit: "اطلب الوصول المبكر",
+          hero_fact_1: "القرآن ومواقيت الصلاة مجاناً",
+          hero_fact_2: "بلا إعلانات قبل الفجر",
+          hero_fact_3: "دون تتبع للموقع",
+          audio_title: "استمع · سورة الرعد 13:28",
+          audio_sub: "مشاري راشد العفاسي",
+          audio_playing: "قيد التشغيل · سورة الرعد 13:28",
+          ritual_label: "عادة يومية من 3 دقائق",
+          ritual_h2: "استعد ثلاث دقائق من يومك كل صباح.",
+          ritual_lead: "كثير منا يفتح مقاطع الفيديو قبل أن يبدأ يومه. يبدأ NoorScroll بورد هادئ: آية، وتأمل من ثلاثين ثانية، ودعاء قصير.",
+          calc_prompt: "الوقت اليومي في تصفح المقاطع القصيرة",
+          calc_h1: "ساعة / يوم",
+          calc_h2: "ساعتان / يوم",
+          calc_h3: "3 ساعات / يوم",
+          calc_h4: "+4 ساعات / يوم",
+          calc_days_desc: "يوماً من اليقظة تضيع سنوياً في التصفح (على أساس 16 ساعة يومياً).",
+          calc_ayahs_desc: "آية تقرأها وتستمع إليها في 3 دقائق يومياً مع NoorScroll.",
+          prayers_label: "مواقيت الصلاة دون إنترنت",
+          prayers_h2: "مواقيت صلاة دقيقة بلا أي إعلان.",
+          prayers_lead: "تُحسب محلياً على جهازك وفق المعادلات الفلكية. لا إعلانات مزعجة قبل الفجر، لا بيع للبيانات، ومتابعة كاملة لختمة رمضان 2027.",
+          prayers_f1: "6 طرق حساب معتمدة (أم القرى، رابطة العالم الإسلامي، ISNA وغيرها) مع خيار الشافعي والحنفي.",
+          prayers_f2: "متابعة الصلوات الخمس، بوصلة القبلة، وسبحة ذكر من 33 حبة.",
+          prayers_f3: "عد تنازلي لرمضان 2027 وخطة ختمة 30 جزءاً مع تذكير السحور والإفطار.",
+          guide_label: "تأمل موثّق",
+          guide_h2: "اسأل عن معنى آية، دون فتاوى مرتجلة.",
+          guide_lead: "يعرض مرشد نور نصوص القرآن الكريم وصحيحي البخاري ومسلم فقط للأسئلة الوجدانية والموضوعية، ويرفض إصدار الفتاوى الفقهية بشكل صارم.",
+          guide_f1: "كل إجابة مرفقة برقم السورة والآية أو مصدر الحديث الصحيح لفتحه مباشرة.",
+          guide_f2: "حماية صارمة تحيل أسئلة الحلال والحرام والزواج والميراث إلى أهل العلم المختصين.",
+          guide_f3: "جميع السور الـ 114 بالرسم العثماني مع تلاوة آية بآية.",
+          pricing_label: "أسعار واضحة",
+          pricing_h2: "مجاني للعبادة اليومية. وPlus للتدبر الأعمق.",
+          pricing_lead: "القرآن ومواقيت الصلاة والقبلة بلا إعلانات تبقى مجانية. يدعم الاشتراك التلاوات الصوتية والتطوير المستقل.",
+          free_name: "مجاني دائماً",
+          free_sub: "دون تسجيل حساب. بلا إعلانات.",
+          free_f1: "عرض يومي للآيات والأحاديث الصحيحة",
+          free_f2: "مواقيت الصلاة والقبلة دون إنترنت",
+          free_f3: "ورد الـ 3 دقائق اليومي وسبحة الأذكار",
+          free_f4: "3 تأملات يومياً عبر مرشد نور",
+          free_cta: "انضم مجاناً",
+          plus_name: "NoorScroll Plus",
+          plus_tag: "تجربة مجانية 7 أيام",
+          plus_per: "/سنة",
+          plus_sub: "3.33$/شهر سنوياً · أو 6.99$/شهر · 59.99$ مدى الحياة + صدقة",
+          plus_f1: "مكتبة الـ 114 سورة كاملة مع تشغيل متواصل واستماع دون إنترنت",
+          plus_f2: "استخدام غير محدود لمرشد نور الموثّق بالمصادر",
+          plus_f3: "خطة ختمة رمضان 2027 وجميع فلاتر الحالة الروحية",
+          plus_f4: "بطاقات مشاركة 1080×1920 عالية الدقة بلا علامة مائية",
+          plus_cta: "احجز وصول الإطلاق",
+          pricing_foot: "تتم الفوترة عبر App Store أو Google Play ويمكن الإلغاء في أي وقت من إعدادات الجهاز.",
+          closing_label: "الإطلاق قبل رمضان 2027",
+          closing_h2: "احصل على رابط TestFlight وAndroid أولاً.",
+          closing_lead: "رسالة واحدة فقط عند جاهزية التطبيق. يحصل المسجلون الأوائل على أولوية الدخول التجريبي.",
+          foot_privacy: "سياسة الخصوصية",
+          foot_terms: "شروط الاستخدام",
+          status_invalid: "أدخل بريداً إلكترونياً صحيحاً أو حساب @telegram.",
+          status_saved: "تم تسجيلك في قائمة الوصول المبكر لـ {platform} ({contact}). سنرسل لك رابط الإطلاق قبل رمضان 2027.",
+          status_share: "شارك مع صديق",
+          status_copied: "تم نسخ الرابط",
+          status_email: "تأكيد عبر البريد"
+        },
+        ru: {
+          dir: "ltr",
+          nav_ritual: "Ритуал",
+          nav_features: "Внутри",
+          nav_pricing: "Тарифы",
+          nav_cta: "Ранний доступ",
+          hero_eyebrow: "До Рамадана 2027 — {days} дней · Ранний доступ iOS и Android",
+          hero_h1: "Замените бесконечную ленту на Коран.",
+          hero_lead: "Спокойная вертикальная лента аятов и достоверных хадисов, все 114 сур в чтении Мишари аль-Афаси, точное время намаза офлайн и ноль рекламы.",
+          form_placeholder: "Email или @telegram для раннего доступа",
+          form_submit: "Получить доступ",
+          hero_fact_1: "Базовый Коран и намаз бесплатно",
+          hero_fact_2: "Без рекламы перед Фаджром",
+          hero_fact_3: "Без трекинга геолокации",
+          audio_title: "Послушать · Ар-Рад 13:28",
+          audio_sub: "Мишари Рашид аль-Афаси",
+          audio_playing: "Звучит · Ар-Рад 13:28",
+          ritual_label: "Привычка на 3 минуты в день",
+          ritual_h2: "Верните себе три минуты утром вместо ленты.",
+          ritual_lead: "Рука сама тянется к коротким видео сразу после пробуждения. NoorScroll открывается коротким ритуалом: один аят, 30 секунд размышления и дуа.",
+          calc_prompt: "Сколько времени в день уходит на короткие видео",
+          calc_h1: "1 час / день",
+          calc_h2: "2 часа / день",
+          calc_h3: "3 часа / день",
+          calc_h4: "4+ часа / день",
+          calc_days_desc: "Дней бодрствования в год уходит на ленты (по 16 часов в сутках).",
+          calc_ayahs_desc: "Аятов прочитано и прослушано за год при 3 минутах в день.",
+          prayers_label: "Время намаза офлайн",
+          prayers_h2: "Точное расписание намаза без единого баннера.",
+          prayers_lead: "Расчёт идёт локально на устройстве по астрономическим таблицам Adhan. Никакой громкой рекламы перед Фаджром и встроенный трекер 30 джузов на Рамадан 2027.",
+          prayers_f1: "6 методов расчёта (MWL, ISNA, Умм аль-Кура, Турция и др.) + мазхабы Шафии и Ханафи для Асра.",
+          prayers_f2: "Трекер 5 ежедневных намазов, компас Киблы и тасбих на 33 бусины.",
+          prayers_f3: "Обратный отсчёт до Рамадана 2027, план хатма на 30 джузов, напоминания о Сухуре и Ифтаре.",
+          guide_label: "Проверенные источники",
+          guide_h2: "Спрашивайте про аят — без выдуманных фетв.",
+          guide_lead: "Noor Guide подбирает только проверенные аяты Корана и хадисы Бухари и Муслима для поддержки и размышления — и принципиально не выносит шариатских решений.",
+          guide_f1: "Каждый ответ содержит точную ссылку Сура:Аят или номер хадиса, которую можно сразу открыть.",
+          guide_f2: "Жёсткий фильтр перенаправляет вопросы халяль/харам, брака и фикха к квалифицированным учёным.",
+          guide_f3: "Все 114 сур полностью с арабским текстом, переводом и поаятным аудио.",
+          pricing_label: "Честная цена",
+          pricing_h2: "Бесплатно на каждый день. Plus — для глубокого чтения.",
+          pricing_lead: "Ежедневный Коран, точное время намаза, Кибла и отсутствие рекламы остаются бесплатными. Подписка оплачивает аудио и независимую разработку.",
+          free_name: "Бесплатно навсегда",
+          free_sub: "Без регистрации. Без рекламы.",
+          free_f1: "Вертикальная лента аятов и достоверных хадисов",
+          free_f2: "Астрономическое время намаза офлайн и Кибла",
+          free_f3: "Утренний ритуал на 3 минуты и счётчик зикра",
+          free_f4: "3 размышления в день в Noor Guide",
+          free_cta: "Войти в лист ожидания",
+          plus_name: "NoorScroll Plus",
+          plus_tag: "7 дней бесплатно",
+          plus_per: "/год",
+          plus_sub: "$3.33/мес при оплате за год · или $6.99/мес · $59.99 Навсегда + Садака",
+          plus_f1: "Все 114 сур с непрерывным чтением и офлайн-аудио",
+          plus_f2: "Безлимитный Noor Guide со ссылками на источники",
+          plus_f3: "План хатма на Рамадан 2027 и все фильтры настроений",
+          plus_f4: "Экспорт карточек аятов 1080×1920 для Stories без водяного знака",
+          plus_cta: "Забронировать доступ",
+          pricing_foot: "Оплата проходит через Apple App Store или Google Play; подписку можно отменить в любой момент в настройках телефона.",
+          closing_label: "Запуск до Рамадана 2027",
+          closing_h2: "Получите ссылку на TestFlight и Android первыми.",
+          closing_lead: "Одно письмо в день релиза. Первые участники списка получат приоритетный доступ до публикации в сторах.",
+          foot_privacy: "Конфиденциальность",
+          foot_terms: "Условия использования",
+          status_invalid: "Укажите корректный email или @telegram.",
+          status_saved: "Вы в списке раннего доступа {platform} ({contact}). Пришлём приглашение до Рамадана 2027.",
+          status_share: "Поделиться с другом",
+          status_copied: "Ссылка скопирована",
+          status_email: "Подтвердить по почте"
+        },
+        kk: {
+          dir: "ltr",
+          nav_ritual: "Күнделікті әдет",
+          nav_features: "Қосымша ішінде",
+          nav_pricing: "Бағасы",
+          nav_cta: "Ерте қолжетімділік",
+          hero_eyebrow: "Рамазан 2027-ге {days} күн қалды · iOS және Android",
+          hero_h1: "Шексіз лентаны Құранмен алмастырыңыз.",
+          hero_lead: "Аяттар мен сахих хадистердің тыныш лентасы, Мишари әл-Афаси оқуындағы 114 сүре, интернетсіз дәл намаз уақыты және жарнамасыз.",
+          form_placeholder: "Ерте қолжетімділік үшін email немесе @telegram",
+          form_submit: "Қолжетімділік сұрау",
+          hero_fact_1: "Негізгі Құран мен намаз тегін",
+          hero_fact_2: "Таң намазы алдында жарнама жоқ",
+          hero_fact_3: "Геолокацияны бақылаусыз",
+          audio_title: "Тыңдау · Ар-Рағд 13:28",
+          audio_sub: "Мишари Рашид әл-Афаси",
+          audio_playing: "Ойнатылуда · Ар-Рағд 13:28",
+          ritual_label: "Күніне 3 минуттық әдет",
+          ritual_h2: "Әр таңда лентадан үш минутты өзіңізге қайтарыңыз.",
+          ritual_lead: "Таңертең қол өзінен-өзі қысқа видеоларға тартады. NoorScroll күнді тыныш бастайды: бір аят, 30 секундтық ойлану және қысқа дұға.",
+          calc_prompt: "Қысқа видеоларға күніне қанша уақыт кетеді",
+          calc_h1: "1 сағ / күн",
+          calc_h2: "2 сағ / күн",
+          calc_h3: "3 сағ / күн",
+          calc_h4: "4+ сағ / күн",
+          calc_days_desc: "Жылына сергек күн лентада жоғалады (күніне 16 сағат есебімен).",
+          calc_ayahs_desc: "NoorScroll-мен күніне 3 минутта жылына оқылатын аят саны.",
+          prayers_label: "Офлайн намаз кестесі",
+          prayers_h2: "Бірде-бір жарнамасыз дәл намаз уақыттары.",
+          prayers_lead: "Астрономиялық Adhan кестесі арқылы тікелей телефонда есептеледі. Жарнама жоқ, дерек сату жоқ, Рамазан 2027 30-пара жоспары дайын.",
+          prayers_f1: "6 есептеу әдісі (MWL, ISNA, Умм әл-Қура, Түркия және т.б.) және Ханафи / Шафии Аср таңдауы.",
+          prayers_f2: "Күнделікті 5 намаз трекері, Құбыла компасы және 33 түйір тасбих.",
+          prayers_f3: "Рамазан 2027 кері санағы, 30-пара хатым кестесі, Сәресі мен Ауызашар еске салғышы.",
+          guide_label: "Сенімді дереккөздер",
+          guide_h2: "Аят туралы сұраңыз — ойдан шығарылған пәтуасыз.",
+          guide_lead: "Noor Guide тек тексерілген Құран аяттары мен Бухари, Муслим хадистеріне сүйенеді және фиқһ пәтуаларын бермейді.",
+          guide_f1: "Әр жауапта бірден ашуға болатын Сүре:Аят немесе сахих хадис сілтемесі бар.",
+          guide_f2: "Қатаң сүзгі халал/харам, неке және мұра мәселелерін білікті ғалымдарға бағыттайды.",
+          guide_f3: "Барлық 114 сүре арабша мәтінімен, аудармасымен және аят бойынша аудиомен.",
+          pricing_label: "Ашық тарифтер",
+          pricing_h2: "Күнделікті құлшылыққа тегін. Терең оқуға — Plus.",
+          pricing_lead: "Құран оқу, намаз уақыты, Құбыла және жарнамасыздық тегін қалады. Жазылым аудио мен тәуелсіз дамуды қолдайды.",
+          free_name: "Мәңгілік тегін",
+          free_sub: "Тіркеусіз. Жарнамасыз.",
+          free_f1: "Күнделікті аяттар мен сахих хадистер лентасы",
+          free_f2: "Интернетсіз намаз уақыттары мен Құбыла",
+          free_f3: "3 минуттық таңғы әдет және зікір санағыш",
+          free_f4: "Noor Guide-та күніне 3 сұрау",
+          free_cta: "Тегін тізімге кіру",
+          plus_name: "NoorScroll Plus",
+          plus_tag: "7 күн тегін",
+          plus_per: "/жыл",
+          plus_sub: "Жылдықта $3.33/ай · немесе $6.99/ай · $59.99 Мәңгілік + Садақа",
+          plus_f1: "Барлық 114 сүре үздіксіз оқумен және офлайн аудиомен",
+          plus_f2: "Дереккөзге бекітілген шексіз Noor Guide",
+          plus_f3: "Рамазан 2027 30-пара хатым жоспары және барлық сүзгілер",
+          plus_f4: "Stories-ке сутаңбасыз 1080×1920 аят карталары",
+          plus_cta: "Ерте қолжетімділік алу",
+          pricing_foot: "Төлем Apple App Store немесе Google Play арқылы өтеді; жазылымды кез келген уақытта тоқтатуға болады.",
+          closing_label: "Рамазан 2027 алдында іске қосылады",
+          closing_h2: "iOS TestFlight және Android сілтемесін алғашқылардың бірі болып алыңыз.",
+          closing_lead: "Қосымша шыққан күні бір ғана хат. Ерте тіркелгендер басымдықпен кіреді.",
+          foot_privacy: "Құпиялылық саясаты",
+          foot_terms: "Қолдану шарттары",
+          status_invalid: "Дұрыс email немесе @telegram енгізіңіз.",
+          status_saved: "Сіз {platform} ерте қолжетімділік тізіміндесіз ({contact}). Рамазан 2027 алдында шақыру жібереміз.",
+          status_share: "Досыңызбен бөлісу",
+          status_copied: "Сілтеме көшірілді",
+          status_email: "Поштамен растау"
+        }
+      };
+
+      // Region detection: global = EN + AR only; CIS = unlocks RU + KK
+      const params = new URLSearchParams(window.location.search);
+      const regionOverride = (params.get("region") || "").toLowerCase();
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const navLangs = (navigator.languages || [navigator.language || "en"]).join(",").toLowerCase();
+      const cisTzPattern = /(almaty|astana|qyzylorda|aqtobe|atyrau|oral|moscow|samara|yekaterinburg|novosibirsk|tashkent|bishkek|dushanbe|baku|minsk|ashgabat|yerevan)/;
+      const isCis = regionOverride === "cis"
+        ? true
+        : regionOverride === "global"
+          ? false
+          : (cisTzPattern.test(tz) || /\b(ru|kk|uz|ky|tg|be|az)\b/.test(navLangs));
+
+      document.documentElement.dataset.region = isCis ? "cis" : "global";
+
+      // Ramadan 2027 begins ~Feb 8, 2027
+      const ramadanTarget = new Date("2027-02-08T00:00:00Z");
+      const now = new Date();
+      const daysLeft = Math.max(1, Math.ceil((ramadanTarget - now) / 86400000));
+
+      let currentLang = "en";
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      if (urlLang && COPY[urlLang] && (isCis || urlLang === "en" || urlLang === "ar")) {
+        currentLang = urlLang;
+      } else if (/^ar\b/.test(navLangs)) {
+        currentLang = "ar";
+      } else if (isCis && /^kk\b/.test(navLangs)) {
+        currentLang = "kk";
+      } else if (isCis && /^ru\b/.test(navLangs)) {
+        currentLang = "ru";
+      }
+
+      const audio = new Audio("https://verses.quran.com/Alafasy/mp3/013028.mp3");
+      audio.preload = "none";
+      const audioBar = document.getElementById("hero-audio-bar");
+      const audioBtn = document.getElementById("audio-toggle");
+      const audioIcon = document.getElementById("audio-icon");
+      const playSvg = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1.5 1.2L10.8 7 1.5 12.8V1.2z"/></svg>';
+      const pauseSvg = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><rect x="1.5" y="1.5" width="3.2" height="11" rx="0.8"/><rect x="7.3" y="1.5" width="3.2" height="11" rx="0.8"/></svg>';
+
+      function setAudioUi(playing) {
+        audioBar.classList.toggle("playing", playing);
+        audioBtn.setAttribute("aria-pressed", String(playing));
+        audioIcon.innerHTML = playing ? pauseSvg : playSvg;
+        const titleEl = audioBar.querySelector(".audio-title");
+        if (titleEl) {
+          titleEl.textContent = playing ? COPY[currentLang].audio_playing : COPY[currentLang].audio_title;
+        }
+      }
+
+      audioBtn.addEventListener("click", function () {
+        if (audio.paused) {
+          audio.play().then(function () {
+            setAudioUi(true);
+          }).catch(function () {
+            setAudioUi(false);
+          });
+        } else {
+          audio.pause();
+          setAudioUi(false);
+        }
+      });
+
+      audio.addEventListener("ended", function () {
+        setAudioUi(false);
+      });
+
+      function applyLang(lang) {
+        if (!COPY[lang]) return;
+        currentLang = lang;
+        const dict = COPY[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (!dict[key]) return;
+          el.textContent = dict[key].replace("{days}", String(daysLeft));
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+        });
+
+        setAudioUi(!audio.paused);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"));
+        });
+      });
+
+      // Scroll-Time Calculator
+      const calcDaysEl = document.getElementById("calc-days");
+      const calcAyahsEl = document.getElementById("calc-ayahs");
+      function updateCalc(hours) {
+        const wakingDays = Math.round((hours * 365) / 16);
+        calcDaysEl.textContent = String(wakingDays);
+        calcAyahsEl.textContent = "1,095";
+        document.querySelectorAll(".calc-pill").forEach(function (pill) {
+          pill.setAttribute("aria-pressed", String(Number(pill.getAttribute("data-hours")) === hours));
+        });
+      }
+
+      document.querySelectorAll(".calc-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          updateCalc(Number(pill.getAttribute("data-hours")));
+        });
+      });
+
+      // Waitlist platform selection & submission with UTM attribution
+      const sourceAttr = params.get("src") || params.get("utm_source") || "direct";
+      const webhookUrl = params.get("webhook") || window.NOORSCROLL_WAITLIST_WEBHOOK || "";
+
+      function syncPlatform(platform) {
+        document.querySelectorAll(".plat-chip").forEach(function (chip) {
+          chip.setAttribute("aria-pressed", String(chip.getAttribute("data-platform") === platform));
+        });
+      }
+
+      let selectedPlatform = /android/i.test(navigator.userAgent) ? "android" : "ios";
+      syncPlatform(selectedPlatform);
+
+      document.querySelectorAll(".plat-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          selectedPlatform = chip.getAttribute("data-platform");
+          syncPlatform(selectedPlatform);
+        });
+      });
+
+      document.querySelectorAll(".waitlist-form").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const input = form.querySelector(".form-input");
+          const status = form.querySelector(".form-status");
+          const raw = (input.value || "").trim();
+          const dict = COPY[currentLang];
+
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
+          const isTelegram = /^@[A-Za-z0-9_]{4,}$/.test(raw);
+
+          if (!isEmail && !isTelegram) {
+            status.textContent = dict.status_invalid;
+            status.classList.add("visible");
+            input.focus();
+            return;
+          }
+
+          const payload = {
+            contact: raw,
+            platform: selectedPlatform,
+            lang: currentLang,
+            region: document.documentElement.dataset.region,
+            src: sourceAttr,
+            ts: new Date().toISOString()
+          };
+
+          try {
+            const list = JSON.parse(localStorage.getItem("noorscroll_waitlist") || "[]");
+            list.push(payload);
+            localStorage.setItem("noorscroll_waitlist", JSON.stringify(list));
+          } catch (_) {}
+
+          if (webhookUrl) {
+            fetch(webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(payload)
+            }).catch(function () {});
+          }
+
+          const platLabel = selectedPlatform === "ios" ? "iOS" : "Android";
+          const msg = dict.status_saved
+            .replace("{platform}", platLabel)
+            .replace("{contact}", raw);
+
+          const mailSubject = encodeURIComponent("NoorScroll Early Access (" + platLabel + " · " + sourceAttr + ")");
+          const mailBody = encodeURIComponent("Contact: " + raw + "\nPlatform: " + platLabel + "\nLanguage: " + currentLang + "\nSource: " + sourceAttr);
+
+          status.innerHTML = "";
+          const p = document.createElement("div");
+          p.textContent = msg;
+          status.appendChild(p);
+
+          const actions = document.createElement("div");
+          actions.className = "status-actions";
+
+          const shareBtn = document.createElement("button");
+          shareBtn.type = "button";
+          shareBtn.className = "status-link";
+          shareBtn.textContent = dict.status_share;
+          shareBtn.addEventListener("click", function () {
+            const shareUrl = window.location.origin + window.location.pathname + "?src=referral";
+            if (navigator.share) {
+              navigator.share({ title: "NoorScroll", url: shareUrl }).catch(function () {});
+            } else if (navigator.clipboard) {
+              navigator.clipboard.writeText(shareUrl).then(function () {
+                shareBtn.textContent = dict.status_copied;
+              }).catch(function () {});
+            }
+          });
+          actions.appendChild(shareBtn);
+
+          const mailLink = document.createElement("a");
+          mailLink.className = "status-link";
+          mailLink.href = "mailto:support@noorscroll.app?subject=" + mailSubject + "&body=" + mailBody;
+          mailLink.textContent = dict.status_email;
+          actions.appendChild(mailLink);
+
+          status.appendChild(actions);
+          status.classList.add("visible");
+          input.value = "";
+        });
+      });
+
+      applyLang(currentLang);
+      updateCalc(2);
+    })();
+  </script>
 </body>
 </html>
