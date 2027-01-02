@@ -1045,31 +1045,7 @@
           </p>
 
           <div class="waitlist-card" id="waitlist" data-enter="3">
-            <form class="waitlist-form" data-form="hero" novalidate>
-              <div class="platform-row" role="group" aria-label="Device platform">
-                <button type="button" class="plat-chip" data-platform="ios" aria-pressed="true">iOS · App Store</button>
-                <button type="button" class="plat-chip" data-platform="android" aria-pressed="false">Android · Google Play</button>
-              </div>
-              <div class="form-row">
-                <input
-                  type="text"
-                  name="contact"
-                  class="form-input"
-                  autocomplete="email"
-                  required
-                  data-i18n-placeholder="form_placeholder"
-                  placeholder="Email or @telegram for early access"
-                  aria-label="Email or Telegram handle"
-                />
-                <button type="submit" class="btn-primary" data-i18n="form_submit">Request early access</button>
-              </div>
-              <p class="form-meta">
-                <span data-i18n="hero_fact_1">Free core Quran &amp; prayer times</span>
-                <span data-i18n="hero_fact_2">Zero ads before Fajr</span>
-                <span data-i18n="hero_fact_3">No location tracking</span>
-              </p>
-              <div class="form-status" role="status" aria-live="polite"></div>
-            </form>
+            <div class="form-status visible" data-i18n="waitlist_paused">Early access sign-up is paused. We are not collecting contacts right now.</div>
           </div>
         </div>
 
@@ -1255,26 +1231,7 @@
           </p>
         </div>
 
-        <form class="waitlist-form" data-form="closing" novalidate>
-          <div class="platform-row" role="group" aria-label="Device platform">
-            <button type="button" class="plat-chip" data-platform="ios" aria-pressed="true">iOS · App Store</button>
-            <button type="button" class="plat-chip" data-platform="android" aria-pressed="false">Android · Google Play</button>
-          </div>
-          <div class="form-row">
-            <input
-              type="text"
-              name="contact"
-              class="form-input"
-              autocomplete="email"
-              required
-              data-i18n-placeholder="form_placeholder"
-              placeholder="Email or @telegram for early access"
-              aria-label="Email or Telegram handle"
-            />
-            <button type="submit" class="btn-primary" data-i18n="form_submit">Request early access</button>
-          </div>
-          <div class="form-status" role="status" aria-live="polite"></div>
-        </form>
+        <div class="form-status visible" data-i18n="waitlist_paused">Early access sign-up is paused. We are not collecting contacts right now.</div>
       </div>
     </section>
   </main>
@@ -1285,7 +1242,7 @@
       <div class="footer-links">
         <a href="./privacy.html" data-i18n="foot_privacy">Privacy Policy</a>
         <a href="./terms.html" data-i18n="foot_terms">Terms of Use</a>
-        <a href="mailto:support@noorscroll.app">support@noorscroll.app</a>
+        <a href="https://github.com/Haidar0920/noorscroll-site/issues">GitHub</a>
       </div>
     </div>
   </footer>
@@ -1294,6 +1251,7 @@
     (function () {
       const COPY = {
         en: {
+          waitlist_paused: "Early access sign-up is paused. We are not collecting contacts right now.",
           dir: "ltr",
           nav_ritual: "Daily ritual",
           nav_features: "Inside the app",
@@ -1302,8 +1260,6 @@
           hero_eyebrow: "{days} days to Ramadan 2027 · iOS & Android early access",
           hero_h1: "Replace the scroll with the Quran.",
           hero_lead: "A calm vertical feed of verified Ayahs and Sahih Hadith, all 114 Surahs with Mishary Alafasy audio, exact offline prayer times, and zero ads.",
-          form_placeholder: "Email or @telegram for early access",
-          form_submit: "Request early access",
           hero_fact_1: "Free core Quran & prayer times",
           hero_fact_2: "Zero ads before Fajr",
           hero_fact_3: "No location tracking",
@@ -1357,13 +1313,9 @@
           closing_lead: "One email when the build goes live. Early waitlist members receive priority TestFlight access before public store launch.",
           foot_privacy: "Privacy Policy",
           foot_terms: "Terms of Use",
-          status_invalid: "Enter a valid email address or @telegram handle.",
-          status_saved: "You are on the {platform} early access list ({contact}). We will send your launch invite before Ramadan 2027.",
-          status_share: "Share with a friend",
-          status_copied: "Link copied",
-          status_email: "Confirm by email"
         },
         ar: {
+          waitlist_paused: "التسجيل للوصول المبكر متوقف مؤقتاً. لا نجمع بيانات التواصل حالياً.",
           dir: "rtl",
           nav_ritual: "الورد اليومي",
           nav_features: "داخل التطبيق",
@@ -1372,8 +1324,6 @@
           hero_eyebrow: "متبقي {days} يوماً لرمضان 2027 · وصول مبكر لـ iOS و Android",
           hero_h1: "استبدل التصفح المستمر بلحظة هادئة مع القرآن.",
           hero_lead: "عرض رأسي هادئ للآيات والأحاديث الصحيحة، جميع السور الـ 114 بصوت مشاري العفاسي، مواقيت صلاة دقيقة دون إنترنت، وبلا إعلانات.",
-          form_placeholder: "البريد الإلكتروني أو حساب @telegram",
-          form_submit: "اطلب الوصول المبكر",
           hero_fact_1: "القرآن ومواقيت الصلاة مجاناً",
           hero_fact_2: "بلا إعلانات قبل الفجر",
           hero_fact_3: "دون تتبع للموقع",
@@ -1427,13 +1377,9 @@
           closing_lead: "رسالة واحدة فقط عند جاهزية التطبيق. يحصل المسجلون الأوائل على أولوية الدخول التجريبي.",
           foot_privacy: "سياسة الخصوصية",
           foot_terms: "شروط الاستخدام",
-          status_invalid: "أدخل بريداً إلكترونياً صحيحاً أو حساب @telegram.",
-          status_saved: "تم تسجيلك في قائمة الوصول المبكر لـ {platform} ({contact}). سنرسل لك رابط الإطلاق قبل رمضان 2027.",
-          status_share: "شارك مع صديق",
-          status_copied: "تم نسخ الرابط",
-          status_email: "تأكيد عبر البريد"
         },
         ru: {
+          waitlist_paused: "Запись в ранний доступ приостановлена. Сейчас мы не собираем контакты.",
           dir: "ltr",
           nav_ritual: "Ритуал",
           nav_features: "Внутри",
@@ -1442,8 +1388,6 @@
           hero_eyebrow: "До Рамадана 2027 — {days} дней · Ранний доступ iOS и Android",
           hero_h1: "Замените бесконечную ленту на Коран.",
           hero_lead: "Спокойная вертикальная лента аятов и достоверных хадисов, все 114 сур в чтении Мишари аль-Афаси, точное время намаза офлайн и ноль рекламы.",
-          form_placeholder: "Email или @telegram для раннего доступа",
-          form_submit: "Получить доступ",
           hero_fact_1: "Базовый Коран и намаз бесплатно",
           hero_fact_2: "Без рекламы перед Фаджром",
           hero_fact_3: "Без трекинга геолокации",
@@ -1497,13 +1441,9 @@
           closing_lead: "Одно письмо в день релиза. Первые участники списка получат приоритетный доступ до публикации в сторах.",
           foot_privacy: "Конфиденциальность",
           foot_terms: "Условия использования",
-          status_invalid: "Укажите корректный email или @telegram.",
-          status_saved: "Вы в списке раннего доступа {platform} ({contact}). Пришлём приглашение до Рамадана 2027.",
-          status_share: "Поделиться с другом",
-          status_copied: "Ссылка скопирована",
-          status_email: "Подтвердить по почте"
         },
         kk: {
+          waitlist_paused: "Ерте қолжетімділікке жазылу тоқтатылды. Қазір байланыс деректерін жинамаймыз.",
           dir: "ltr",
           nav_ritual: "Күнделікті әдет",
           nav_features: "Қосымша ішінде",
@@ -1512,8 +1452,6 @@
           hero_eyebrow: "Рамазан 2027-ге {days} күн қалды · iOS және Android",
           hero_h1: "Шексіз лентаны Құранмен алмастырыңыз.",
           hero_lead: "Аяттар мен сахих хадистердің тыныш лентасы, Мишари әл-Афаси оқуындағы 114 сүре, интернетсіз дәл намаз уақыты және жарнамасыз.",
-          form_placeholder: "Ерте қолжетімділік үшін email немесе @telegram",
-          form_submit: "Қолжетімділік сұрау",
           hero_fact_1: "Негізгі Құран мен намаз тегін",
           hero_fact_2: "Таң намазы алдында жарнама жоқ",
           hero_fact_3: "Геолокацияны бақылаусыз",
@@ -1567,11 +1505,6 @@
           closing_lead: "Қосымша шыққан күні бір ғана хат. Ерте тіркелгендер басымдықпен кіреді.",
           foot_privacy: "Құпиялылық саясаты",
           foot_terms: "Қолдану шарттары",
-          status_invalid: "Дұрыс email немесе @telegram енгізіңіз.",
-          status_saved: "Сіз {platform} ерте қолжетімділік тізіміндесіз ({contact}). Рамазан 2027 алдында шақыру жібереміз.",
-          status_share: "Досыңызбен бөлісу",
-          status_copied: "Сілтеме көшірілді",
-          status_email: "Поштамен растау"
         }
       };
 
@@ -1687,111 +1620,6 @@
       document.querySelectorAll(".calc-pill").forEach(function (pill) {
         pill.addEventListener("click", function () {
           updateCalc(Number(pill.getAttribute("data-hours")));
-        });
-      });
-
-      // Waitlist platform selection & submission with UTM attribution
-      const sourceAttr = params.get("src") || params.get("utm_source") || "direct";
-      const webhookUrl = params.get("webhook") || window.NOORSCROLL_WAITLIST_WEBHOOK || "";
-
-      function syncPlatform(platform) {
-        document.querySelectorAll(".plat-chip").forEach(function (chip) {
-          chip.setAttribute("aria-pressed", String(chip.getAttribute("data-platform") === platform));
-        });
-      }
-
-      let selectedPlatform = /android/i.test(navigator.userAgent) ? "android" : "ios";
-      syncPlatform(selectedPlatform);
-
-      document.querySelectorAll(".plat-chip").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          selectedPlatform = chip.getAttribute("data-platform");
-          syncPlatform(selectedPlatform);
-        });
-      });
-
-      document.querySelectorAll(".waitlist-form").forEach(function (form) {
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          const input = form.querySelector(".form-input");
-          const status = form.querySelector(".form-status");
-          const raw = (input.value || "").trim();
-          const dict = COPY[currentLang];
-
-          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
-          const isTelegram = /^@[A-Za-z0-9_]{4,}$/.test(raw);
-
-          if (!isEmail && !isTelegram) {
-            status.textContent = dict.status_invalid;
-            status.classList.add("visible");
-            input.focus();
-            return;
-          }
-
-          const payload = {
-            contact: raw,
-            platform: selectedPlatform,
-            lang: currentLang,
-            region: document.documentElement.dataset.region,
-            src: sourceAttr,
-            ts: new Date().toISOString()
-          };
-
-          try {
-            const list = JSON.parse(localStorage.getItem("noorscroll_waitlist") || "[]");
-            list.push(payload);
-            localStorage.setItem("noorscroll_waitlist", JSON.stringify(list));
-          } catch (_) {}
-
-          if (webhookUrl) {
-            fetch(webhookUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify(payload)
-            }).catch(function () {});
-          }
-
-          const platLabel = selectedPlatform === "ios" ? "iOS" : "Android";
-          const msg = dict.status_saved
-            .replace("{platform}", platLabel)
-            .replace("{contact}", raw);
-
-          const mailSubject = encodeURIComponent("NoorScroll Early Access (" + platLabel + " · " + sourceAttr + ")");
-          const mailBody = encodeURIComponent("Contact: " + raw + "\nPlatform: " + platLabel + "\nLanguage: " + currentLang + "\nSource: " + sourceAttr);
-
-          status.innerHTML = "";
-          const p = document.createElement("div");
-          p.textContent = msg;
-          status.appendChild(p);
-
-          const actions = document.createElement("div");
-          actions.className = "status-actions";
-
-          const shareBtn = document.createElement("button");
-          shareBtn.type = "button";
-          shareBtn.className = "status-link";
-          shareBtn.textContent = dict.status_share;
-          shareBtn.addEventListener("click", function () {
-            const shareUrl = window.location.origin + window.location.pathname + "?src=referral";
-            if (navigator.share) {
-              navigator.share({ title: "NoorScroll", url: shareUrl }).catch(function () {});
-            } else if (navigator.clipboard) {
-              navigator.clipboard.writeText(shareUrl).then(function () {
-                shareBtn.textContent = dict.status_copied;
-              }).catch(function () {});
-            }
-          });
-          actions.appendChild(shareBtn);
-
-          const mailLink = document.createElement("a");
-          mailLink.className = "status-link";
-          mailLink.href = "mailto:support@noorscroll.app?subject=" + mailSubject + "&body=" + mailBody;
-          mailLink.textContent = dict.status_email;
-          actions.appendChild(mailLink);
-
-          status.appendChild(actions);
-          status.classList.add("visible");
-          input.value = "";
         });
       });
 
